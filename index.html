@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Emelt matek érettségi – feladattípusok, tételek, gyakorló</title>
+<meta name="description" content="Az emelt szintű matematika érettségi minden feladattípusa lépésről lépésre, a 25 szóbeli tétel bizonyításokkal, és végtelen gyakorló feladat.">
+<meta name="theme-color" content="#fbfcfe">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Kalam:wght@400;700&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* Betöltőképernyő – inline, hogy azonnal megjelenjen */
+  #boot{position:fixed;inset:0;z-index:999;display:grid;place-items:center;background:#fbfcfe;
+    background-image:linear-gradient(#dbe5f0 1px,transparent 1px),linear-gradient(90deg,#dbe5f0 1px,transparent 1px);background-size:22px 22px;transition:opacity .35s ease,visibility .35s}
+  #boot.gone{opacity:0;visibility:hidden}
+  #boot .b-wrap{display:grid;justify-items:center;gap:10px;font:700 15px/1 Kalam,cursive,sans-serif;color:#c8102e}
+  #boot svg path{stroke:#c8102e;stroke-width:9;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:160;stroke-dashoffset:160;animation:bdraw .7s .1s cubic-bezier(.6,.1,.3,1) forwards}
+  @keyframes bdraw{to{stroke-dashoffset:0}}
+  @media (prefers-reduced-motion:reduce){#boot svg path{animation:none;stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<div id="boot" aria-hidden="true"><div class="b-wrap"><svg width="86" height="70" viewBox="0 0 86 70"><path d="M8 38 L32 60 L78 8"/></svg><span id="bootN">0</span></div></div>
+<script>
+(function(){var b=document.getElementById('boot'),n=document.getElementById('bootN'),seen=false;
+ try{seen=sessionStorage.getItem('booted')==='1';sessionStorage.setItem('booted','1')}catch(e){}
+ var dur=seen?350:950,t0=performance.now();
+ function step(t){var p=Math.min(1,(t-t0)/dur);n.textContent=Math.round(p*100);if(p<1)requestAnimationFrame(step)}
+ requestAnimationFrame(step);
+ function hide(){b.classList.add('gone')}
+ window.__bootHide=function(){var left=dur-(performance.now()-t0);setTimeout(hide,Math.max(0,left))};
+ b.addEventListener('click',hide);setTimeout(hide,2600);
+})();
+</script>
+
+<a class="skip" href="#main">Ugrás a tartalomra</a>
+<header class="top">
+  <a class="brand" href="#/" aria-label="Kezdőlap">
+    <span class="brand-t">emelt matek</span>
+    <svg class="brand-u" viewBox="0 0 160 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 40 4, 90 12, 157 5"/></svg>
+  </a>
+  <nav class="nav" aria-label="Fő navigáció">
+    <a href="#/tipusok" data-nav="tipusok">Feladattípusok</a>
+    <a href="#/tetelek" data-nav="tetelek">Szóbeli tételek</a>
+    <a href="#/gyakorlo" data-nav="gyakorlo">Gyakorló</a>
+    <a href="#/vizsga" data-nav="vizsga">Vizsgaleírás</a>
+  </nav>
+  <button class="search-btn" id="searchBtn" aria-label="Keresés"><svg viewBox="0 0 24 24" width="20" height="20"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span class="kbd">/</span></button>
+</header>
+
+<main id="main" tabindex="-1"></main>
+
+<nav class="tabbar" aria-label="Navigáció">
+  <a href="#/" data-nav="home"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Kezdés</a>
+  <a href="#/tipusok" data-nav="tipusok"><svg viewBox="0 0 24 24"><path d="M5 5h14M5 12h14M5 19h9"/></svg>Típusok</a>
+  <a href="#/tetelek" data-nav="tetelek"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z M14 3v5h5"/></svg>Tételek</a>
+  <a href="#/gyakorlo" data-nav="gyakorlo"><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>Gyakorló</a>
+</nav>
+
+<dialog id="search" aria-label="Keresés">
+  <form method="dialog" class="search-box">
+    <input id="q" type="search" placeholder="Keresés: pl. logaritmus, koszinusztétel, 17. tétel…" autocomplete="off">
+    <ul id="qres" role="listbox"></ul>
+  </form>
+</dialog>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<footer class="foot">
+  <p>Tananyag a hivatalos emelt szintű vizsgaleírás és a 25 szóbeli témakör alapján. A margón lévő pontszámok tájékoztató jellegűek, a hivatalos javítási útmutatók logikáját követik.</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="gen.js"></script>
+<script src="app.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" crossorigin="anonymous" onload="window.__mathReady&&window.__mathReady()"></script>
+</body>
+</html>
