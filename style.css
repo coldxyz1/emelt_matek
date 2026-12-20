@@ -21,6 +21,9 @@
 }
 
 * { box-sizing: border-box; }
+html, body { overflow-x: hidden; }
+@supports (overflow-x: clip) { html, body { overflow-x: clip; } }
+.katex .katex-mathml { left: 0; top: 0; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 80px; scroll-padding-bottom: 90px; }
 body {
   margin: 0; color: var(--ink); font: 400 1.0625rem/1.68 var(--serif);
@@ -131,6 +134,7 @@ li::marker { color: var(--pencil); }
 .scoretable td.num { text-align: center; font-variant-numeric: tabular-nums; }
 .scoretable td.hand { font: 700 1.15rem/1 var(--hand); color: var(--red); text-align: center; }
 .scoretable tr.sum td { font-weight: 700; }
+.show-m { display: none; }
 .scroll-x { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 
 /* Tartalomjegyzék pontozott vezetővel */
@@ -318,7 +322,24 @@ dialog#search::backdrop { background: rgba(23, 34, 59, .35); backdrop-filter: bl
   .answer input { font-size: 16px; }
   .steps-ctl .btn, .answer .btn { flex: 1 1 auto; }
   .tally { width: 100%; text-align: right; }
-  .fcard { min-height: 340px; }
+  .chip { min-height: 42px; padding: 10px 14px; }
+  .drill .tag { padding: 9px 10px; }
+  .drill .tag a { display: block; padding: 8px 0; margin: -8px 0; }
+  .btn { min-height: 46px; }
+  .btn.small { min-height: 42px; }
+  .tabs button { min-height: 46px; }
+  .problem, .drill { padding: 16px 14px; }
+  .thm, .defcard { padding: 14px; }
+  .scoretable th, .scoretable td { padding: 8px 9px; }
+  .pager { flex-direction: column; }
+  .hide-m { display: none; }
+  .show-m { display: block; font-size: .85rem; color: var(--pencil); font-weight: 400; }
+  .pager a { max-width: none; text-align: left !important; }
+  dialog#search { margin-top: 12px; }
+  .fcard .face { padding: 18px 16px 16px; }
+  .card-ctl { display: grid; grid-template-columns: 1fr 1fr; }
+  .card-ctl .btn { width: 100%; }
+  .fcard { min-height: 260px; }
   h2 { font-size: 1.35rem; }
 }
 @keyframes fadeIn { to { opacity: 1; } }

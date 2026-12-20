@@ -33,7 +33,7 @@
  var dur=seen?350:950,t0=performance.now();
  function step(t){var p=Math.min(1,(t-t0)/dur);n.textContent=Math.round(p*100);if(p<1)requestAnimationFrame(step)}
  requestAnimationFrame(step);
- function hide(){b.classList.add('gone')}
+ function hide(){b.classList.add('gone');setTimeout(function(){b.style.display='none'},400)}
  window.__bootHide=function(){var left=dur-(performance.now()-t0);setTimeout(hide,Math.max(0,left))};
  b.addEventListener('click',hide);setTimeout(hide,2600);
 })();

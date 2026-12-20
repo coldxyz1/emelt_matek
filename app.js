@@ -36,7 +36,7 @@
       } catch (e) { console.warn(e); }
     } else pending.push(el);
   }
-  window.__mathReady = () => { const p = pending; pending = []; p.forEach((el) => el.isConnected && math(el)); };
+  window.__mathReady = () => { const p = pending; pending = []; p.forEach((el) => el.isConnected && math(el)); if (window.__mathReadyCards && $('#fc')) window.__mathReadyCards(); };
 
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const ptsNum = (p) => { const m = String(p || '').match(/(\d+)/); return m ? +m[1] : 0; };
@@ -87,12 +87,12 @@
 
     <section class="block sheet wide"><h2>Az érettségi pontozása</h2>
       <div class="scroll-x"><table class="scoretable">
-        <thead><tr><th>Vizsgarész</th><th>Feladatok</th><th class="num">Max. pont</th><th class="num">Itt feldolgozva</th></tr></thead>
+        <thead><tr><th>Vizsgarész</th><th class="hide-m">Feladatok</th><th class="num">Max. pont</th><th class="num">Haladásod</th></tr></thead>
         <tbody>
-          <tr><td>Írásbeli I. rész</td><td>4 feladat, mind kötelező</td><td class="num">51</td><td class="hand">${seenT}/${nT}</td></tr>
-          <tr><td>Írásbeli II. rész</td><td>5 feladatból 4 választott, egyenként 16 pont</td><td class="num">64</td><td class="hand">↑ típusok</td></tr>
-          <tr><td>Szóbeli</td><td>1 húzott tétel, 20 perc</td><td class="num">35</td><td class="hand">${seenS}/${nS}</td></tr>
-          <tr class="sum"><td>Összesen</td><td>240 perc írásbeli + 20 perc szóbeli</td><td class="num">150</td><td class="hand">${stats.ok} helyes</td></tr>
+          <tr><td>Írásbeli I. rész<span class="show-m">4 kötelező feladat</span></td><td class="hide-m">4 feladat, mind kötelező</td><td class="num">51</td><td class="hand">${seenT}/${nT}</td></tr>
+          <tr><td>Írásbeli II. rész<span class="show-m">5-ből 4 feladat</span></td><td class="hide-m">5 feladatból 4 választott, egyenként 16 pont</td><td class="num">64</td><td class="hand">↑ típusok</td></tr>
+          <tr><td>Szóbeli<span class="show-m">1 tétel, 20 perc</span></td><td class="hide-m">1 húzott tétel, 20 perc</td><td class="num">35</td><td class="hand">${seenS}/${nS}</td></tr>
+          <tr class="sum"><td>Összesen</td><td class="hide-m">240 perc írásbeli + 20 perc szóbeli</td><td class="num">150</td><td class="hand">${stats.ok} helyes</td></tr>
         </tbody></table></div>
       <p class="muted" style="margin-top:10px">A jobb oldali oszlop a saját haladásod: megnyitott típusok, tételek és helyesen megoldott gyakorló feladatok.</p>
     </section>
@@ -274,9 +274,14 @@
       $('.front', fc).innerHTML = `<span class="kind">${c.kind}</span><h3>${c.front}</h3><span class="hint">Mondd ki / bizonyítsd fejben, aztán fordíts.</span>`;
       $('.back', fc).innerHTML = `<span class="kind">${c.kind}</span><div style="margin-top:10px">${c.back}</div>`;
       math(fc);
+      fitCard();
       $('#cPos').textContent = `${pos + 1}/${deck.length}`; $('#cKnown').textContent = Object.keys(known).length;
       store.set('cardOrder', order); store.set('cardPos', pos);
     };
+    function fitCard() { // a kártya magassága igazodik a hosszabb oldalhoz, így nincs belső görgetés
+      fc.style.minHeight = '260px'; requestAnimationFrame(() => { const h = Math.max(...$$('.face', fc).map((f) => f.scrollHeight)); fc.style.minHeight = Math.max(260, h + 2) + 'px'; });
+    }
+    window.__mathReadyCards = fitCard;
     const go = (d) => { pos = (pos + d + deck.length) % deck.length; show(); };
     fc.addEventListener('click', () => fc.classList.toggle('flip'));
     fc.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); fc.classList.toggle('flip'); } });
@@ -424,7 +429,8 @@
   let act = 0;
   function doSearch() {
     const terms = norm(q.value).split(/\s+/).filter(Boolean);
-    const hits = terms.length ? index.filter((it) => terms.every((w) => it.hay.includes(w))).slice(0, 12) : index.slice(0, 8);
+    const score = (it) => { const t = norm(it.title); return terms.reduce((a, w) => a + (t.startsWith(w) ? 4 : t.includes(w) ? 2 : 0), 0); };
+    const hits = terms.length ? index.filter((it) => terms.every((w) => it.hay.includes(w))).map((it, i) => [score(it), i, it]).sort((a, b) => b[0] - a[0] || a[1] - b[1]).map((x) => x[2]).slice(0, 12) : index.slice(0, 8);
     act = 0;
     qres.innerHTML = hits.length ? hits.map((h, i) => `<li><a href="${h.href}" class="${i === 0 ? 'act' : ''}">${esc(h.title.replace(/\$/g, ''))}<small>${esc(h.sub)}</small></a></li>`).join('') : '<li class="muted" style="padding:12px">Nincs találat. Próbálj rövidebb szót, pl. „log" vagy „kör".</li>';
   }
