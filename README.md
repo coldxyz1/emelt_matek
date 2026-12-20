@@ -1,4 +1,4 @@
-# Emelt alsóvonal matek
+# Emelt matek érettségi (2026)
 
 Emelt szintű matematika érettségi felkészítő oldal:
 

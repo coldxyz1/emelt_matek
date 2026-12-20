@@ -307,7 +307,8 @@ topic: algebra
 --- modszer
 1. Számtani és mértani közép: $a, b \ge 0$ esetén $\dfrac{a+b}{2} \ge \sqrt{ab}$, egyenlőség $\iff a = b$.
 2. Teljes négyzetté alakítás: $ax^2 + bx + c = a\left(x + \frac{b}{2a}\right)^2 + c - \frac{b^2}{4a}$ → csúcspont.
-3. Mindig nézd meg, **felvétetik-e** az egyenlőség (különben az nem szélsőérték, csak korlát).
+3. $n$ pozitív számra: $H \le G \le A \le Q$, ahol $H = \dfrac{n}{\frac1{x_1} + \dots + \frac1{x_n}}$, $G = \sqrt[n]{x_1\cdots x_n}$, $A = \dfrac{x_1 + \dots + x_n}{n}$, $Q = \sqrt{\dfrac{x_1^2 + \dots + x_n^2}{n}}$; egyenlőség csak akkor, ha minden szám egyenlő.
+4. Mindig nézd meg, **felvétetik-e** az egyenlőség (különben az nem szélsőérték, csak korlát).
 --- pelda
 Q: Bizonyítsa be, hogy $x > 0$ esetén $x + \dfrac{4}{x} \ge 4$. Mikor áll fenn egyenlőség?
 S: $x > 0$ és $\frac4x > 0$, alkalmazható a számtani–mértani közép egyenlőtlenség: $\dfrac{x + \frac4x}{2} \ge \sqrt{x \cdot \frac4x} = 2$. ‖ 2 pont

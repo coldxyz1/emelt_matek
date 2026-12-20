@@ -1,5 +1,5 @@
 /* Network-first service worker: mindig a friss verziót kéri, offline a gyorsítótárból szolgál ki. */
-const C = 'emelt-matek-v1';
+const C = 'emelt-matek-v2';
 const CORE = ['./', 'index.html', 'style.css', 'app.js', 'gen.js', 'data.js', 'icon.svg', 'manifest.webmanifest'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(C).then((c) => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== C).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });

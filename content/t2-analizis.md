@@ -158,6 +158,8 @@ Betét, hitel, népességnövekedés, radioaktív bomlás, értékcsökkenés �
 2. „Hány év múlva" → logaritmus: $n = \dfrac{\lg(t_n / t_0)}{\lg(1 + p/100)}$, majd **egészre kerekítés a szöveg szerint** (felfelé!).
 3. Felezési idő: $m(t) = m_0 \cdot 2^{-t/T}$.
 4. Gyűjtőjáradék (évente $a$ befizetés, év elején): $S = a q \dfrac{q^n - 1}{q - 1}$, ahol $q = 1 + \frac{p}{100}$.
+5. Törlesztőrészlet ($H$ hitel, $n$ részlet, időszak végén fizetve): $t = H\dfrac{q^n(q - 1)}{q^n - 1}$. Levezetés: a hitel felkamatozott értéke $Hq^n$ egyenlő a részletek felkamatozott értékeinek összegével (mértani sor).
+6. Exponenciális folyamat általában: $f(t) = a\cdot b^t$; ha két adat ismert, a hányadosukból $b$, majd $a$ meghatározható.
 --- pelda
 Q: Egy betétre évi 4%-os kamatot fizetnek. Hány év alatt nő az 500 000 Ft-os betét legalább 700 000 Ft-ra?
 S: $500\,000 \cdot 1{,}04^n \ge 700\,000 \Rightarrow 1{,}04^n \ge 1{,}4$. ‖ 1 pont
@@ -165,6 +167,10 @@ S: Mindkét oldal pozitív, a 10-es alapú logaritmus szigorúan nő: $n \lg 1{,
 S: $n \ge \dfrac{\lg 1{,}4}{\lg 1{,}04} \approx \dfrac{0{,}1461}{0{,}01703} \approx 8{,}58$. ‖ 1 pont
 S: **9 év múlva** lesz először legalább 700 000 Ft (8 év után még csak $\approx 684\,284$ Ft). ‖ 1 pont
 --- gyak
+Q: 2 000 000 Ft hitelt veszünk fel évi 6%-os kamatra, amelyet 5 egyenlő, év végén fizetett részletben törlesztünk. Mekkora egy részlet?
+A: $\approx 474\,793$ Ft
+S: $q = 1{,}06$, $n = 5$: $t = H\dfrac{q^n(q-1)}{q^n - 1}$.
+S: $1{,}06^5 \approx 1{,}338226$; $t = 2\,000\,000\cdot\dfrac{1{,}338226\cdot 0{,}06}{0{,}338226} \approx 474\,793$ Ft.
 Q: Egy radioaktív izotóp felezési ideje 8 nap. Hány nap alatt csökken a mennyisége az eredeti 10%-ára?
 A: $\approx 26{,}6$ nap
 S: $2^{-t/8} = 0{,}1 \Rightarrow -\frac{t}{8}\lg 2 = \lg 0{,}1 = -1$.
@@ -195,7 +201,7 @@ S: $\lim a_n = 2$, és $|a_n - 2| = \left|\dfrac{-2}{n+1}\right| = \dfrac{2}{n+1
 S: $\dfrac{2}{n+1} < 0{,}01 \Rightarrow n + 1 > 200 \Rightarrow n > 199$, tehát a 200. tagtól.
 
 === TYPE fuggvenytrans
-title: Függvénytranszformációk, értékkészlet, inverz függvény
+title: Függvénytulajdonságok, transzformációk, hatványfüggvények, inverz függvény
 topic: analizis
 --- mikor
 „Ábrázolja: $f(x) = 2\sqrt{x+3} - 1$", „Adja meg az értékkészletét", „Van-e inverze, ha igen, adja meg".
@@ -203,7 +209,8 @@ topic: analizis
 1. $f(x + a)$: eltolás $-a$-val az $x$ tengely mentén; $f(x) + b$: eltolás $b$-vel $y$ irányban.
 2. $c \cdot f(x)$: nyújtás $y$ irányban; $f(cx)$: zsugorítás $x$ irányban $\frac1c$-szeresére; $-f(x)$: tükrözés $x$ tengelyre; $f(-x)$: tükrözés $y$ tengelyre.
 3. Sorrend: belülről kifelé ($x$-es transzformációk), majd kívülről (az $y$ irányúak).
-4. Inverz: csak kölcsönösen egyértelmű függvénynek van. Lépések: $y = f(x)$ → fejezd ki $x$-et → cseréld $x \leftrightarrow y$; $D_{f^{-1}} = R_f$. Grafikonja az $y = x$ egyenesre tükrözött kép.
+4. Hatványfüggvények ($x^n$, 2024-től emelt követelmény): páros $n$-re páros függvény, $]-\infty;0]$-n csökken, $[0;\infty[$-en nő, minimuma 0; páratlan $n$-re páratlan, szigorúan nő, értékkészlete $\mathbb R$. Negatív kitevőnél ($x^{-1}$, $x^{-2}$) a 0 nincs az értelmezési tartományban.
+5. Inverz: csak kölcsönösen egyértelmű függvénynek van. Lépések: $y = f(x)$ → fejezd ki $x$-et → cseréld $x \leftrightarrow y$; $D_{f^{-1}} = R_f$. Grafikonja az $y = x$ egyenesre tükrözött kép.
 --- pelda
 Q: Adja meg az $f(x) = 2\sqrt{x+3} - 1$ ($x \ge -3$) függvény értékkészletét és inverzét!
 S: $\sqrt{x+3} \ge 0$, így $f(x) \ge -1$; $R_f = [-1; \infty[$. ‖ 1 pont

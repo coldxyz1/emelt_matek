@@ -61,6 +61,9 @@ Kézfogások, mérkőzések, ismeretségek, úthálózat; „Van-e olyan gráf�
 3. Fa: összefüggő, körmentes; $n$ csúcsú fának $n-1$ éle van.
 4. Euler-vonal (minden élen pontosan egyszer): összefüggő gráfban zárt Euler-vonal $\iff$ minden fok páros; nyílt $\iff$ pontosan 2 páratlan fokú csúcs.
 5. Létezési kérdésnél: vagy **konstruálj** példát, vagy **mutasd meg**, hogy ellentmondásra vezet (pl. páratlan fokszámösszeg, $n$ csúcsnál a fokszám legfeljebb $n-1$, egyszerre 0 és $n-1$ fokú csúcs nem lehet).
+6. **Komplementer gráf** (2024-től emelt követelmény): ugyanazok a csúcsok, és pontosan azok az élek, amelyek az eredetiben nincsenek. Fokszám a komplementerben: $(n - 1) - d$; a két gráf éleinek száma együtt $inom n2$.
+7. **Izomorf gráfok**: azonos csúcs- és élszám, azonos fokszámsorozat szükséges (de nem elégséges) feltétel. Az izomorfiát a csúcsok megfeleltetésével igazold, a nem izomorfiát egy eltérő tulajdonsággal (pl. van-e háromszög, kör, izolált csúcs).
+8. Bármely legalább 2 csúcsú egyszerű gráfban van két azonos fokú csúcs (skatulya-elv) – ezt bizonyítani is tudnod kell.
 --- pelda
 Q: Létezik-e olyan 6 csúcsú egyszerű gráf, amelyben a fokszámok: $5, 5, 4, 3, 2, 1$?
 S: A fokszámok összege $20$, páros – ez alapján nem zárható ki. ‖ 1 pont
@@ -70,6 +73,16 @@ S: Ellentmondás, **ilyen gráf nem létezik.** ‖ 1 pont
 Q: Egy 8 csapatos körmérkőzéses bajnokságban mindenki mindenkivel egyszer játszik. Hány mérkőzés van összesen?
 A: 28
 S: Teljes gráf éleinek száma: $\binom82 = \frac{8\cdot 7}{2} = 28$.
+Q: Egy 7 csúcsú egyszerű gráf fokszámai: $1, 2, 2, 3, 3, 4, 5$. Hány éle van a komplementerének, és mik annak a fokszámai?
+A: 11 él; fokszámok $5, 4, 4, 3, 3, 2, 1$
+S: Az eredeti gráf éleinek száma: $\frac{1 + 2 + 2 + 3 + 3 + 4 + 5}{2} = 10$.
+S: A 7 csúcsú teljes gráfnak $\binom72 = 21$ éle van, így a komplementernek $21 - 10 = 11$.
+S: Minden csúcs fokszáma a komplementerben $6 - d$: $5, 4, 4, 3, 3, 2, 1$ (összegük $22 = 2\cdot 11$ ✓).
+Q: Egy 10 fős társaságban mindenki megmondja, hány ismerőse van a társaságban (az ismeretség kölcsönös). Bizonyítsa be, hogy van két ember, akik ugyanannyit mondanak!
+A: Skatulya-elvvel
+S: Gráf: csúcsok az emberek, élek az ismeretségek. Egy fokszám $0, 1, \ldots, 9$ lehet (10 érték).
+S: A 0 és a 9 egyszerre nem lehet: aki mindenkit ismer, annak ismerője a 0 fokú ember is volna.
+S: Így legfeljebb 9 különböző érték van 10 emberre – a skatulya-elv szerint két ember fokszáma egyenlő. $\blacksquare$
 
 === TYPE klasszikus
 title: Klasszikus valószínűség, komplementer, függetlenség
@@ -189,8 +202,10 @@ Adatsor jellemzése, gyakorisági táblázat, „hogyan változik az átlag/szó
 2. Medián: **rendezett** sorban a középső (páros $n$: a két középső átlaga).
 3. Módusz: a leggyakoribb érték.
 4. Szórás: $\sigma = \sqrt{\dfrac{\sum (x_i - \bar x)^2}{n}}$.
-5. Terjedelem: max − min. Kvartilisek: az alsó/felső fél mediánja (doboz-ábra: min, $Q_1$, medián, $Q_3$, max).
-6. Ha minden adathoz $c$-t adunk: az átlag $c$-vel nő, a szórás nem változik. $c$-szeresére: átlag és szórás is $|c|$-szeresére.
+5. Terjedelem: max − min. Kvartilisek: az alsó/felső fél mediánja (doboz-ábra: min, $Q_1$, medián, $Q_3$, max); interkvartilis terjedelem $Q_3 - Q_1$.
+6. Átlagos abszolút eltérés: $\dfrac{\sum |x_i - \bar x|}{n}$ (2024-től emelt szinten is kérik).
+7. Ha minden adathoz $c$-t adunk: az átlag $c$-vel nő, a szórás nem változik. $c$-szeresére: átlag és szórás is $|c|$-szeresére.
+8. **Doboz-ábrák összehasonlítása** és **középérték választása indoklással**: kiugró adatoknál (pl. jövedelmek) a medián jobban jellemez, mint az átlag; a szóródást a doboz szélessége ($Q_3 - Q_1$) mutatja. A következtetést mindig mondatban írd le.
 --- pelda
 Q: Adatok: $2, 4, 4, 5, 7, 8$. Határozza meg az átlagot, mediánt, móduszt, szórást!
 S: Átlag: $\frac{30}{6} = 5$. ‖ 1 pont
@@ -198,6 +213,11 @@ S: Medián: $\frac{4 + 5}{2} = 4{,}5$; módusz: $4$. ‖ 1 pont
 S: Eltérésnégyzetek: $9, 1, 1, 0, 4, 9$, összegük $24$. ‖ 1 pont
 S: $\sigma = \sqrt{\frac{24}{6}} = 2$. ‖ 1 pont
 --- gyak
+Q: Adatok: $3, 5, 6, 7, 8, 9, 10, 12, 30$. Adja meg a kvartiliseket, és döntse el, hogy az átlag vagy a medián jellemzi jobban az adatsort!
+A: $Q_1 = 5{,}5$; medián $8$; $Q_3 = 11$; a medián
+S: Rendezett, 9 adat; medián az 5.: $8$.
+S: Alsó fél $3, 5, 6, 7$: $Q_1 = \frac{5 + 6}{2} = 5{,}5$; felső fél $9, 10, 12, 30$: $Q_3 = \frac{10 + 12}{2} = 11$.
+S: Átlag: $\frac{90}{9} = 10$, ami a 30-as kiugró adat miatt a legtöbb adatnál nagyobb; a medián (8) jobban jellemzi az adatsort.
 Q: Öt szám átlaga 12. Ha az egyiket elhagyjuk, a maradék átlaga 10. Melyik számot hagytuk el?
 A: 20
 S: Összeg $5\cdot 12 = 60$; maradék összeg $4\cdot 10 = 40$; az elhagyott $60 - 40 = 20$.

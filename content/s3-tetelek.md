@@ -12,6 +12,9 @@ Létezés: közös kezdőpontból felmérve $\mathbf v$ végpontján át húzzun
 --- tetel A skaláris szorzat koordinátákkal: $\mathbf a\cdot\mathbf b = a_1b_1 + a_2b_2$.
 proof:
 $\mathbf a = a_1\mathbf i + a_2\mathbf j$, $\mathbf b = b_1\mathbf i + b_2\mathbf j$. A skaláris szorzat disztributív, és $\mathbf i\cdot\mathbf i = \mathbf j\cdot\mathbf j = 1$, $\mathbf i\cdot\mathbf j = 0$ (merőleges egységvektorok). Kifejtve: $\mathbf a\cdot\mathbf b = a_1b_1\mathbf i^2 + (a_1b_2 + a_2b_1)\mathbf i\mathbf j + a_2b_2\mathbf j^2 = a_1b_1 + a_2b_2$.
+--- tetel Ha $\mathbf v(v_1; v_2)$, akkor a $+90°$-kal elforgatott vektor $\mathbf v'(-v_2; v_1)$.
+proof:
+$|\mathbf v'| = \sqrt{v_2^2 + v_1^2} = |\mathbf v|$, és $\mathbf v\cdot\mathbf v' = -v_1v_2 + v_2v_1 = 0$, tehát merőlegesek és egyenlő hosszúak. Az irány pozitív (óramutatóval ellentétes): pl. $\mathbf i(1;0)$ képe $\mathbf j(0;1)$.
 --- alk
 - Fizika: erő, sebesség, elmozdulás; munka $W = \mathbf F\cdot\mathbf s$.
 - Geometria: koszinusztétel bizonyítása, merőlegesség vizsgálata, szögszámítás koordinátákból.
@@ -23,7 +26,7 @@ S: $\vec{AB} = (3;4)$, $\vec{AC} = (4;-3)$.
 S: $\vec{AB}\cdot\vec{AC} = 12 - 12 = 0$, tehát $A$-nál derékszög van.
 
 === TETEL 19
-title: Egyenesek a koordinátasíkon. Elsőfokú egyenlőtlenségek grafikus megoldása.
+title: Szakaszok és egyenesek a koordinátasíkon. Párhuzamos és merőleges egyenesek. Elsőfokú egyenlőtlenségek, egyenletrendszerek grafikus megoldása.
 --- vazlat
 Irányvektor, normálvektor, irányszög, meredekség → egyenes egyenletei (normálvektoros, irányvektoros, meredekséges) → párhuzamosság, merőlegesség feltételei → metszéspont → pont és egyenes távolsága → félsíkok, egyenlőtlenség-rendszer grafikus megoldása (lineáris programozás).
 --- def Meredekség
@@ -36,6 +39,12 @@ $P(x;y)$ pontosan akkor van az egyenesen, ha $\vec{P_0P} = (x - x_0; y - y_0)$ m
 --- tetel Két (nem függőleges) egyenes pontosan akkor merőleges, ha $m_1m_2 = -1$.
 proof:
 Irányvektoraik $(1; m_1)$ és $(1; m_2)$. Merőlegesek $\iff$ skaláris szorzatuk 0: $1 + m_1m_2 = 0 \iff m_1m_2 = -1$.
+--- tetel Az $A(a_1;a_2)$ és $B(b_1;b_2)$ szakasz felezőpontja $F\left(\frac{a_1+b_1}{2}; \frac{a_2+b_2}{2}\right)$; az $A$-hoz közelebbi harmadolópont $H\left(\frac{2a_1+b_1}{3}; \frac{2a_2+b_2}{3}\right)$.
+proof:
+Helyvektorokkal: $\mathbf f = \mathbf a + \frac12\vec{AB} = \mathbf a + \frac12(\mathbf b - \mathbf a) = \frac{\mathbf a + \mathbf b}{2}$. Hasonlóan $\mathbf h = \mathbf a + \frac13(\mathbf b - \mathbf a) = \frac{2\mathbf a + \mathbf b}{3}$. A koordináták a helyvektor koordinátái.
+--- tetel Minden lineáris függvény grafikonja egyenes, de nem minden egyenes lineáris függvény grafikonja.
+proof:
+Az $f(x) = mx + b$ grafikonja az $y = mx + b$ egyenletű, $(0;b)$ ponton átmenő, $(1;m)$ irányvektorú egyenes. Az $x = c$ egyenes viszont nem függvénygrafikon, mert az $x = c$ helyhez végtelen sok $y$ tartozna.
 --- alk
 - Lineáris programozás: termelés optimalizálása korlátok mellett; egyenletes mozgás grafikonja; lineáris függvények.
 --- tort
@@ -46,19 +55,24 @@ S: A megoldáshalmaz egy négyszög, csúcsai $(0;0)$, $(3;0)$, $(2;3)$, $(0;4)$
 S: A célfüggvény a csúcsokban: $0, 3, 5, 4$ → maximum $5$, a $(2;3)$ pontban.
 
 === TETEL 20
-title: A kör és a parabola a koordinátasíkon. Másodfokú egyenlőtlenségek grafikus megoldása.
+title: A kör és a parabola elemi úton és a koordinátasíkon. Kör és egyenes, parabola és egyenes kölcsönös helyzete. Másodfokú egyenlőtlenségek grafikus megoldása.
 --- vazlat
 Kör egyenlete (levezetés) → általános alakból középpont, sugár → kör és egyenes kölcsönös helyzete → érintő → parabola definíciója, tengelyponti egyenlete → másodfokú függvény grafikonja mint parabola → másodfokú egyenlőtlenségek grafikus megoldása.
 --- def Parabola
 Azon pontok halmaza a síkban, amelyek egy adott ponttól (fókusz) és egy rá nem illeszkedő egyenestől (vezéregyenes) egyenlő távolságra vannak.
 --- def Kör érintője
 Olyan egyenes, amelynek a körrel pontosan egy közös pontja van; merőleges az érintési pontba húzott sugárra.
+--- def A parabola érintője
+Az az egyenes, amelynek a parabolával egy közös pontja van, és nem párhuzamos a parabola tengelyével.
 --- tetel A $K(u;v)$ középpontú, $r$ sugarú kör egyenlete: $(x-u)^2 + (y-v)^2 = r^2$.
 proof:
 $P(x;y)$ a körön van $\iff |KP| = r \iff \sqrt{(x-u)^2 + (y-v)^2} = r$. Mindkét oldal nemnegatív, így a négyzetre emelés ekvivalens átalakítás: $(x-u)^2 + (y-v)^2 = r^2$.
 --- tetel A $F(0;\frac p2)$ fókuszú, $y = -\frac p2$ vezéregyenesű parabola egyenlete: $y = \frac{1}{2p}x^2$.
 proof:
 $P(x;y)$ távolsága a fókusztól $\sqrt{x^2 + \left(y - \frac p2\right)^2}$, a vezéregyenestől $\left|y + \frac p2\right|$. Ezek egyenlők; négyzetre emelve: $x^2 + y^2 - py + \frac{p^2}{4} = y^2 + py + \frac{p^2}{4}$, azaz $x^2 = 2py$, $y = \frac{1}{2p}x^2$.
+--- tetel Kör és egyenes, illetve parabola és egyenes kölcsönös helyzete: a két egyenletből kapott másodfokú egyenlet diszkriminánsa szerint $D > 0$: két közös pont (metsző), $D = 0$: egy közös pont (érintő), $D < 0$: nincs közös pont.
+proof:
+A közös pontok koordinátái az egyenletrendszer megoldásai. Az egyenes egyenletéből az egyik változót kifejezve és behelyettesítve egy másodfokú egyenletet kapunk (a tengellyel párhuzamos egyenes esetét kivéve, az egyetlen metszéspontot ad), amelynek gyökei száma a diszkrimináns előjelétől függ; minden gyökhöz pontosan egy közös pont tartozik.
 --- alk
 - Parabolaantenna, reflektor (a fókuszba gyűjti / onnan párhuzamosan veri vissza a sugarakat), ferde hajítás pályája, hidak íve.
 --- tort
@@ -69,7 +83,7 @@ S: Az $y = x^2 - 2x - 3 = (x-1)^2 - 4$ parabola felfelé nyílik, zérushelyei $
 S: A parabola az $x$-tengely alatt van: $-1 < x < 3$.
 
 === TETEL 21
-title: Térelemek távolsága és szöge. Térbeli alakzatok, testek. Felszín- és térfogatszámítás.
+title: Térelemek távolsága és szöge. Térbeli alakzatok. Felszín- és térfogatszámítás.
 --- vazlat
 Térelemek kölcsönös helyzete → távolságok (pont–sík, kitérő egyenesek) → szögek (egyenes–sík, két sík, kitérő egyenesek) → testek osztályozása → felszín, térfogat képletei → Cavalieri-elv.
 --- def Kitérő egyenesek szöge
@@ -82,6 +96,12 @@ Egy háromszög alapú hasáb felbontható három gúlára (tetraéderre), amely
 --- tetel A kúp palástjának területe $P = r\pi a$ ($a$ az alkotó).
 proof:
 A palást kiterítve $a$ sugarú körcikk, ívhossza az alapkör kerülete, $2r\pi$. A körcikk területe arányos az ívhosszal: $P = \dfrac{2r\pi}{2a\pi}\cdot a^2\pi = r\pi a$.
+--- tetel A gömb térfogata $V = \dfrac{4r^3\pi}{3}$.
+proof:
+A gömb az $f(x) = \sqrt{r^2 - x^2}$ ($-r \le x \le r$) félkör $x$ tengely körüli megforgatásával keletkezik. Forgástest térfogata: $V = \pi\int_{-r}^{r}(r^2 - x^2)\,dx = \pi\left[r^2x - \frac{x^3}{3}\right]_{-r}^{r} = \pi\left(\frac{2r^3}{3} + \frac{2r^3}{3}\right) = \frac{4r^3\pi}{3}$.
+--- tetel A csonkakúp térfogata $V = \dfrac{m\pi}{3}(R^2 + Rr + r^2)$.
+proof:
+Egészítsük ki kúppá: a kiegészítő kis kúp magassága $x$, a nagy kúpé $m + x$. Hasonlóság miatt $\frac{x}{m+x} = \frac rR$, ebből $x = \frac{mr}{R - r}$. $V = \frac{\pi}{3}\big(R^2(m + x) - r^2x\big) = \frac{\pi}{3}\big(R^2m + (R^2 - r^2)x\big) = \frac\pi3\big(R^2m + (R + r)mr\big) = \frac{m\pi}{3}(R^2 + Rr + r^2)$.
 --- alk
 - Építészet (tetőszerkezet szögei), csomagolástervezés, tartályok térfogata, földgömb (gömbfelszín).
 --- tort
@@ -105,6 +125,12 @@ A $b$ oldalhoz tartozó magasság $m_b = a\sin\gamma$ (a $BCD$ derékszögű há
 --- tetel Newton–Leibniz-tétel: ha $f$ folytonos $[a;b]$-n és $F$ egy primitív függvénye, akkor $\int_a^b f(x)\,dx = F(b) - F(a)$.
 proof:
 (Vázlat.) Legyen $T(x) = \int_a^x f(t)\,dt$ a területfüggvény. $h > 0$-ra $\frac{T(x+h) - T(x)}{h}$ a $[x; x+h]$ intervallumon $f$ minimuma és maximuma közé esik; $h \to 0$ esetén a folytonosság miatt mindkettő $f(x)$-hez tart, így $T'(x) = f(x)$. Tehát $T$ primitív függvény, és $F = T + C$. Mivel $T(a) = 0$: $\int_a^b f = T(b) = F(b) - F(a)$.
+--- tetel A háromszög területe $T = rs$ és $T = \dfrac{abc}{4R}$ ($r$ a beírt, $R$ a köré írt kör sugara, $s$ a félkerület).
+proof:
+$T = rs$: a beírt kör $O$ középpontját a csúcsokkal összekötve három háromszögre bontjuk, mindegyiknek magassága $r$: $T = \frac{ar}{2} + \frac{br}{2} + \frac{cr}{2} = r\cdot\frac{a+b+c}{2} = rs$. $T = \frac{abc}{4R}$: a szinusztétel szerint $\sin\gamma = \frac{c}{2R}$, így $T = \frac{ab\sin\gamma}{2} = \frac{ab}{2}\cdot\frac{c}{2R} = \frac{abc}{4R}$.
+--- tetel Konvex négyszög területe $T = \dfrac{ef\sin\varphi}{2}$ ($e, f$ az átlók, $\varphi$ a szögük).
+proof:
+Az átlók metszéspontja négy háromszögre bontja a négyszöget, az átlódarabok $e_1, e_2$, illetve $f_1, f_2$, a szögek $\varphi$ és $180° - \varphi$ (szinuszuk egyenlő). $T = \frac{\sin\varphi}{2}(e_1f_1 + e_1f_2 + e_2f_1 + e_2f_2) = \frac{\sin\varphi}{2}(e_1 + e_2)(f_1 + f_2) = \frac{ef\sin\varphi}{2}$.
 --- alk
 - Fizika: megtett út = sebesség–idő grafikon alatti terület; munka; forgástestek térfogata $V = \pi\int_a^b f^2(x)\,dx$.
 --- tort
@@ -130,6 +156,12 @@ $n+1$ elemből $k+1$-et kiválasztunk. Egy kitüntetett elem vagy benne van (a t
 --- tetel Binomiális tétel: $(a + b)^n = \sum_{k=0}^n\binom nk a^{n-k}b^k$.
 proof:
 $(a+b)^n = (a+b)(a+b)\cdots(a+b)$. A kifejtésben minden tag úgy keletkezik, hogy minden tényezőből vagy $a$-t, vagy $b$-t választunk. Az $a^{n-k}b^k$ tag annyiszor fordul elő, ahányféleképpen kiválasztható az $n$ tényező közül az a $k$, amelyből $b$-t veszünk: $\binom nk$.
+--- tetel $n$ különböző elem $k$-adosztályú ismétlés nélküli kombinációinak száma $\binom nk = \dfrac{n!}{k!(n-k)!}$.
+proof:
+A $k$-adosztályú ismétlés nélküli variációk száma $\frac{n!}{(n-k)!}$. Minden kiválasztott $k$ elemű részhalmaz $k!$-féle sorrendben szerepel a variációk között, így a sorrend nélküli kiválasztások száma $\frac{n!}{(n-k)!\,k!}$.
+--- tetel Hipergeometrikus eloszlás: ha $N$ elemből $K$ megjelölt, és visszatevés nélkül $n$-et húzunk, akkor $P(X = k) = \dfrac{\binom Kk\binom{N-K}{n-k}}{\binom Nn}$; várható értéke $n\frac KN$.
+proof:
+Klasszikus modell: az összes kiválasztás $\binom Nn$, egyenlően valószínűek. Kedvező, ha a $K$ megjelöltből $k$-t ($\binom Kk$ mód) és a többi $N - K$ elemből $n - k$-t ($\binom{N-K}{n-k}$ mód) választunk; a szorzási szabály szerint ezek szorzata a kedvező esetek száma. (A várható értéket elég kimondani.)
 --- alk
 - Lottó esélyei, minőségellenőrzés (selejtes termékek mintában), kártyajátékok.
 --- tort
@@ -156,6 +188,9 @@ Az első helyre $n$, a másodikra $n-1$, …, a $k$-adikra $n - k + 1$ elem köz
 --- tetel Binomiális eloszlásnál $P(X = k) = \binom nk p^k(1-p)^{n-k}$.
 proof:
 Egy adott sorozat, amelyben pontosan meghatározott $k$ helyen van siker és $n-k$ helyen kudarc, a kísérletek függetlensége miatt $p^k(1-p)^{n-k}$ valószínűségű. A $k$ sikeres hely $\binom nk$-féleképpen választható ki, ezek egymást kizáró események, így valószínűségeik összeadódnak.
+--- tetel A binomiális eloszlás várható értéke $E(X) = np$, szórása $D(X) = \sqrt{np(1-p)}$.
+proof:
+(Kimondás elég.) Szemléletesen: $n$ független kísérletben mindegyik $p$ valószínűséggel sikeres, ezért átlagosan $np$ siker várható; $X$ felírható $n$ darab 0–1 értékű, $p$ várható értékű változó összegeként.
 --- alk
 - Sorbaállítás, rendszámok, PIN-kódok (ismétléses variáció: $10^4$), tesztek tippelése (binomiális), céltábla-találat (geometriai).
 --- tort

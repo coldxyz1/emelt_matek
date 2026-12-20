@@ -200,7 +200,7 @@
 
   function vTetelek() {
     return `<div class="page sheet"><p class="crumb">Szóbeli</p><h1>A 25 szóbeli tétel</h1>
-      <p class="lede">Minden tételnél: a felelet vázlata, a kimondandó definíciók, tételek bizonyítással, alkalmazások, matematikatörténet és egy kitűzött feladat. A szóbelin egy definíciót és egy tételt bizonyítással kell előadni – itt mindegyikből többet találsz, válassz!</p>
+      <p class="lede">A 2026-os központi tételsor 25 címe, szó szerint. Minden tételnél: a felelet vázlata, a kimondandó definíciók, tételek bizonyítással, alkalmazások, matematikatörténet és egy kitűzött feladat. A szóbelin egy definíciót és egy tételt bizonyítással kell előadni – itt mindegyikből többet találsz, válassz!</p>
       <ol class="tlist">${D.tetelek.map((t) => `<li><a class="spot" href="#/s/${t.n}"><span class="no">${t.n}.</span><span>${t.title}</span><span class="seen">${seen['s:' + t.n] ? '✓' : ''}</span></a></li>`).join('')}</ol></div>`;
   }
 
@@ -298,11 +298,22 @@
   function vVizsga() {
     return `<div class="page sheet"><p class="crumb">Tudnivalók</p><h1>Vizsgaleírás és írásmód</h1>
       <p class="lede">Az emelt szintű matematika érettségi írásbelivel és mindenki számára kötelező szóbelivel zárul. Itt azt találod, hogyan épül fel, és hogyan kell leírni egy megoldást, hogy minden pontot megkapj.</p>
+      <p>Az oldal a <b>2024. május–júniusi vizsgaidőszaktól érvényes részletes vizsgakövetelményeket</b> követi – 2026-ban is ezek vannak érvényben –, a szóbeli tételek pedig a 2026-os központi tételsor címeit szó szerint.</p>
       <h2>Írásbeli: 240 perc, 115 pont</h2>
-      <ul><li><b>I. rész:</b> 4 feladat (összesen 51 pont), mind kötelező. Több részkérdésből állnak, gyakran egy-egy témakörre épülnek.</li>
-      <li><b>II. rész:</b> 5 feladat, egyenként 16 pont, ebből <b>4-et kell megoldani</b> (64 pont). A ki nem választott feladat sorszámát be kell írni a kijelölt négyzetbe. Ha ezt nem teszed meg, és mind az ötbe belekezdesz, a kitűzés szerinti utolsó feladat nem kerül értékelésre.</li>
+      <ul><li><b>I. rész:</b> 4 feladat (összesen 51 pont), mind kötelező. Emelt szinten egyszerűbbnek számítanak, többnyire középszintű tudással is megoldhatók; közülük legalább három több részkérdésből áll.</li>
+      <li><b>II. rész:</b> 5 feladat, egyenként 16 pont, ebből <b>4-et kell megoldani</b> (64 pont). Legalább kettő valós élethelyzetet dolgoz fel: szövegértés, modellalkotás és az eredmény értelmezése is kell hozzá. A ki nem választott feladat sorszámát be kell írni a kijelölt négyzetbe. Ha ezt nem teszed meg, és mind az ötbe belekezdesz, a kitűzés szerinti utolsó feladat nem kerül értékelésre.</li>
       <li>Az időt szabadon oszthatod be a két rész és a feladatok között, a sorrendet is te döntöd el.</li>
       <li>Segédeszközök: függvénytáblázat (akár többféle is), szöveges adatok tárolására és megjelenítésére nem alkalmas zsebszámológép, körző, vonalzó, szögmérő.</li></ul>
+      <h2>Mi változott 2024-től (és érvényes 2026-ban)?</h2>
+      <ul>
+        <li><b>A vizsga szerkezete nem változott</b> (240 perc, 51 + 64 pont, kötelező szóbeli), a témakörök tartalma igen.</li>
+        <li><b>Új emelt szintű gráfelmélet:</b> séta, kör, komplementer gráf, izomorf gráfok, a teljes gráf éleinek száma, és bizonyítandó: bármely legalább 2 csúcsú egyszerű gráfban van két azonos fokú csúcs. → <a href="#/t/graf">Gráfok</a>, <a href="#/s/16">16. tétel</a></li>
+        <li><b>Statisztika:</b> doboz-ábrák összehasonlítása, középérték választása indoklással, következtetések levonása adatokból; kvartilis, átlagos abszolút eltérés. → <a href="#/t/statisztika">Leíró statisztika</a>, <a href="#/s/8">8. tétel</a></li>
+        <li><b>Hatványfüggvények</b> ($x^n$) tulajdonságai és alkalmazása emelt követelmény lett. → <a href="#/t/fuggvenytrans">Függvénytulajdonságok</a></li>
+        <li><b>Pénzügyi számítások</b> (gyűjtőjáradék, törlesztőrészlet) már középszinten is szerepelnek, emelten a 10. tétel része. → <a href="#/t/kamat">Kamatos kamat</a></li>
+        <li>Lekerült: logaritmusos egyenletrendszerek, az $x$ tengellyel párhuzamos tengelyű parabola, az általános függvénytranszformációs alak. Ezek az oldalon nem szerepelnek gyakorló feladatként.</li>
+        <li>A Pitagorasz-, a Thalész- és a szinusztétel bizonyítása középszintű követelmény lett – a szóbelin továbbra is jó választás bizonyítandó tételnek.</li>
+      </ul>
       <h2>Így írd le, hogy megkapd a pontokat</h2>
       <ol class="rules">
         <li><b>Gondolatmenet, nem csak eredmény.</b> A javítókulcs lépésenként pontoz. A puszta végeredmény indoklás nélkül általában csak töredékpontot ér.</li>
@@ -330,7 +341,7 @@
         <tr class="sum"><td>Összesen</td><td class="num">35</td></tr></tbody></table></div>
       <h3>Felelet-sablon (kb. 20 perc)</h3>
       <ol><li>Bevezetés: a témakör helye, alapfogalmak (1–2 perc).</li><li>Definíció pontosan, a nevével együtt (1 perc).</li><li>Tétel kimondása, majd bizonyítása lépésenként, a táblán / papíron vázlattal (5–6 perc).</li><li>A kitűzött feladat megoldása hangosan gondolkodva (5–6 perc).</li><li>Alkalmazások: legalább 2–3 konkrét példa, matematikán belül és kívül, plusz egy történeti vonatkozás (2–3 perc).</li></ol>
-      <p class="muted">A tételcímeket az Oktatási Hivatal minden évben közzéteszi. Az oldal a jelenlegi 25 tételes tételsort követi; ha valamelyik cím változik, a hivatalos lista az irányadó.</p></div>`;
+      <p class="muted">A tételcímek a 2026. május–júniusi vizsgaidőszak hivatalos 25 tételes tételsorát követik. Ha az Oktatási Hivatal egy későbbi évre módosítja őket, a hivatalos lista az irányadó.</p></div>`;
   }
 
   const v404 = () => `<div class="page sheet"><h1>Ez az oldal nem létezik</h1><p>Lehet, hogy elírás van a címben. <a href="#/">Vissza a kezdőlapra</a>, vagy keress a jobb felső sarokban.</p></div>`;

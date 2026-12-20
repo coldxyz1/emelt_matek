@@ -18,6 +18,9 @@ $x \in \overline{A\cup B} \iff x \notin A \cup B \iff x \notin A \land x \notin 
 --- tetel A szakasz felezőmerőlegese azon pontok halmaza, amelyek a szakasz végpontjaitól egyenlő távolságra vannak.
 proof:
 Ha $P$ a felezőmerőlegesen van ($F$ a felezőpont): az $APF$ és $BPF$ háromszög egybevágó (két oldal: $AF = BF$, $PF$ közös, közbezárt szög $90°$), így $PA = PB$. Megfordítva: ha $PA = PB$, az $APB$ háromszög egyenlő szárú, a $P$-ből húzott súlyvonal egyben magasság, tehát $P$ rajta van $AB$ felezőmerőlegesén.
+--- tetel A háromszög oldalfelező merőlegesei egy pontban metszik egymást; ez a pont a köré írt kör középpontja.
+proof:
+Az $AB$ és $BC$ oldal felezőmerőlegese metszi egymást a $K$ pontban. $K$ az $AB$ felezőmerőlegesén van, így $KA = KB$; a $BC$-én van, így $KB = KC$. Ezért $KA = KC$, tehát $K$ az $AC$ felezőmerőlegesén is rajta van, és a három csúcstól egyenlő távolságra van: a köré írt kör középpontja.
 --- alk
 - Számhalmazok kapcsolata ($\mathbb{N} \subset \mathbb{Z} \subset \mathbb{Q} \subset \mathbb{R}$), egyenletek megoldáshalmaza, értelmezési tartomány.
 - Logikai szita szöveges feladatokban; adatbázis-lekérdezések (AND, OR).
@@ -30,7 +33,7 @@ S: $|K \cup F| = 20 + 15 - 9 = 26$.
 S: Egyiket sem: $32 - 26 = 6$ fő.
 
 === TETEL 2
-title: Racionális és irracionális számok. Műveletek a racionális és irracionális számok halmazán. Közönséges törtek és tizedes törtek. Halmazok számossága.
+title: Racionális és irracionális számok. Műveletek a racionális és irracionális számok halmazán. Közönséges és tizedes törtek. Halmazok számossága.
 --- vazlat
 Számkörbővítés ($\mathbb N \to \mathbb Z \to \mathbb Q \to \mathbb R$) → racionális szám, tizedes tört alakja → irracionális számok, $\sqrt2$ irracionalitása → műveleti zártság → számosság: véges, megszámlálhatóan végtelen ($\mathbb Q$), kontinuum ($\mathbb R$).
 --- def Racionális szám
@@ -48,6 +51,12 @@ $\frac pq$ tizedes tört alakját maradékos osztással kapjuk. Minden lépésbe
 --- tetel A racionális számok halmaza megszámlálhatóan végtelen.
 proof:
 A pozitív törteket táblázatba rendezzük ($i$-edik sor, $j$-edik oszlop: $\frac ij$), és átlósan haladva (Cantor-féle átlós eljárás), a már szerepelt értékeket kihagyva, sorszámot rendelünk mindegyikhez. Így minden pozitív racionális szám sorra kerül; a 0-t és a negatívokat váltakozva beillesztve $\mathbb Q$ elemei sorozatba rendezhetők, azaz $\mathbb Q$ számossága megegyezik $\mathbb N$-ével.
+--- tetel Bármely két zárt intervallum ugyanolyan számosságú.
+proof:
+Legyen $[a;b]$ és $[c;d]$ két zárt intervallum. Rajzoljuk őket két párhuzamos szakaszként (ha egyenlő hosszúak, eltolás köti össze őket). Különböző hosszúság esetén a végpontokat összekötő egyenesek metszéspontja $O$; az $O$ középpontú középpontos hasonlóság az egyik szakasz minden pontjához a másik szakasz pontosan egy pontját rendeli, és fordítva. Ez kölcsönösen egyértelmű megfeleltetés, tehát a két intervallum azonos számosságú. (Képlettel: $x \mapsto c + \frac{d-c}{b-a}(x - a)$.)
+--- tetel Logikai szita két és három halmazra: $|A \cup B| = |A| + |B| - |A \cap B|$, illetve $|A \cup B \cup C| = |A| + |B| + |C| - |A \cap B| - |A \cap C| - |B \cap C| + |A \cap B \cap C|$.
+proof:
+Két halmazra: $|A| + |B|$-ben a metszet elemeit kétszer számoltuk, ezért egyszer levonjuk. Három halmazra: egy pontosan egy halmazban lévő elem $1$-szer számít; egy pontosan két halmazban lévő elem $2 - 1 = 1$-szer; egy mindhárom halmazban lévő elem $3 - 3 + 1 = 1$-szer. Így minden elemet pontosan egyszer számoltunk.
 --- alk
 - Közelítő értékek, kerekítés; $\pi$, $e$, $\sqrt2$ a geometriában (négyzet átlója).
 - Szakaszos tizedes tört átírása törtté: $0{,}\dot{3}\dot{6} = \frac{36}{99} = \frac{4}{11}$ (mértani sor összege).
@@ -59,7 +68,7 @@ S: $x = 1{,}2777\ldots$, $10x = 12{,}777\ldots$, $100x = 127{,}777\ldots$
 S: $100x - 10x = 115 \Rightarrow x = \frac{115}{90} = \frac{23}{18}$.
 
 === TETEL 3
-title: Oszthatóság, maradékos osztás, prímszámok, számrendszerek. A számelmélet alaptétele.
+title: Oszthatóság, oszthatósági szabályok és tételek. Prímszámok. Számrendszerek.
 --- vazlat
 Osztó, többszörös → maradékos osztás → prím, összetett → számelmélet alaptétele → prímek száma végtelen → lnko, lkkt → oszthatósági szabályok → számrendszerek, átváltás.
 --- def Osztó
@@ -77,6 +86,12 @@ Létezés (vázlat): ha $n$ prím, kész; ha összetett, $n = ab$, $1 < a, b < n
 --- tetel Egy szám pontosan akkor osztható 3-mal (9-cel), ha számjegyeinek összege osztható 3-mal (9-cel).
 proof:
 Legyen $n = a_k10^k + \dots + a_1 10 + a_0$. Mivel $10^i - 1 = 99\ldots9$ osztható 9-cel, $n = (a_k + \dots + a_0) + a_k(10^k - 1) + \dots + a_1(10 - 1)$. A második rész osztható 9-cel (így 3-mal is), ezért $n$ és a jegyösszeg 9-cel (3-mal) osztva ugyanazt a maradékot adja.
+--- tetel Ha $n = p_1^{a_1}p_2^{a_2}\cdots p_k^{a_k}$, akkor $n$ pozitív osztóinak száma $(a_1+1)(a_2+1)\cdots(a_k+1)$.
+proof:
+A számelmélet alaptétele szerint $n$ osztói pontosan a $p_1^{b_1}\cdots p_k^{b_k}$ alakú számok, ahol $0 \le b_i \le a_i$. Minden $b_i$ kitevő $a_i + 1$-féleképpen választható, egymástól függetlenül, és különböző kitevő-választások (az egyértelműség miatt) különböző osztót adnak. A szorzási szabály szerint az osztók száma $(a_1+1)\cdots(a_k+1)$.
+--- tetel $\mathrm{lnko}(a;b)\cdot\mathrm{lkkt}(a;b) = a\cdot b$ (pozitív egészekre).
+proof:
+Írjuk fel $a$-t és $b$-t ugyanazokkal a prímekkel: $a = \prod p_i^{\alpha_i}$, $b = \prod p_i^{\beta_i}$ (0 kitevő is lehet). Az lnko-ban minden prím $\min(\alpha_i,\beta_i)$, az lkkt-ben $\max(\alpha_i,\beta_i)$ kitevőn szerepel. Mivel $\min(\alpha_i,\beta_i) + \max(\alpha_i,\beta_i) = \alpha_i + \beta_i$, a szorzatban minden prím kitevője $\alpha_i + \beta_i$, ami éppen $ab$ prímtényezős alakja.
 --- alk
 - Törtek egyszerűsítése (lnko), közös nevező (lkkt), titkosítás (RSA – nagy prímek szorzata).
 - Számrendszerek: kettes rendszer a számítógépben, 16-os a színkódokban.
@@ -88,7 +103,7 @@ S: $2026 = 1024 + 512 + 256 + 128 + 64 + 32 + 8 + 2$.
 S: $2026_{10} = 11111101010_2$.
 
 === TETEL 4
-title: A matematikai logika elemei. Logikai műveletek. Állítás és megfordítása. Szükséges és elégséges feltétel.
+title: A matematikai logika elemei. Logikai műveletek. Állítás és megfordítása, szükséges és elégséges feltételek, bemutatásuk tételek megfogalmazásában és bizonyításában.
 --- vazlat
 Állítás, igazságérték → negáció, konjunkció, diszjunkció, implikáció, ekvivalencia (igazságtáblák) → kvantorok, tagadásuk → tétel és megfordítása → szükséges és elégséges feltétel → kapcsolat a halmazműveletekkel.
 --- def Implikáció
@@ -101,6 +116,12 @@ Igazságtáblával: a négy lehetséges $(A, B)$ igazságérték-párra ($ii, ih
 --- tetel Az implikáció egyenértékű a kontrapozíciójával: $(A \Rightarrow B) \equiv (\neg B \Rightarrow \neg A)$.
 proof:
 $A \Rightarrow B$ hamis $\iff A$ igaz és $B$ hamis. $\neg B \Rightarrow \neg A$ hamis $\iff \neg B$ igaz és $\neg A$ hamis $\iff B$ hamis és $A$ igaz. A két feltétel azonos, így az igazságtáblák megegyeznek. (Ezen alapul az indirekt bizonyítás egyik formája.)
+--- tetel $A \Rightarrow B$ logikailag egyenértékű a $\neg A \lor B$ állítással.
+proof:
+Igazságtáblával: $(A;B) = (i;i), (i;h), (h;i), (h;h)$ esetén $A \Rightarrow B$ értéke $i, h, i, i$; a $\neg A \lor B$ értéke ugyanezekben az esetekben $i, h, i, i$. A két állítás minden esetben ugyanazt az igazságértéket veszi fel.
+--- tetel Thalész tétele és megfordítása: ha egy kör $AB$ átmérőjének végpontjait a kör egy további $C$ pontjával összekötjük, akkor $\angle ACB = 90°$. Megfordítva: ha $\angle ACB = 90°$, akkor $C$ az $AB$ szakasz mint átmérő fölé írt körön van.
+proof:
+Tétel: legyen $O$ a kör középpontja. $OA = OB = OC$, ezért az $AOC$ és $BOC$ háromszög egyenlő szárú: $\angle OAC = \angle OCA = \alpha$ és $\angle OBC = \angle OCB = \beta$. Az $ABC$ háromszög szögösszege $\alpha + \beta + (\alpha + \beta) = 180°$, így $\alpha + \beta = 90°$, és $\angle ACB = \alpha + \beta = 90°$. Megfordítás: tükrözzük a derékszögű $ABC$ háromszöget $AB$ felezőpontjára ($O$). Az $ACBC'$ négyszög paralelogramma, amelynek van derékszöge, tehát téglalap. A téglalap átlói egyenlők és felezik egymást, így $OC = OA = OB$, azaz $C$ az $O$ középpontú, $\frac{AB}{2}$ sugarú körön van. (A megfordítás azt mutatja, hogy a derékszög szükséges és elégséges feltétel.)
 --- alk
 - Tételek és megfordításaik: Pitagorasz-tétel és megfordítása, Thalész-tétel és megfordítása.
 - Logikai áramkörök (ÉS, VAGY, NEM kapuk), programozás (if-feltételek), adatbázis-keresés.
@@ -112,7 +133,7 @@ S: „Ha paralelogramma, akkor az átlók felezik egymást" – igaz.
 S: „Ha az átlók felezik egymást, akkor paralelogramma" – igaz. Tehát az ekvivalencia igaz: szükséges és elégséges feltétel.
 
 === TETEL 5
-title: Hatványozás, az $n$-edik gyök, hatványfüggvények és a négyzetgyökfüggvény.
+title: Hatványozás, a hatványfogalom kiterjesztése, a hatványozás azonosságai. Az n-edik gyök fogalma. A négyzetgyök azonosságai. Hatványfüggvények és a négyzetgyökfüggvény.
 --- vazlat
 Pozitív egész kitevő → azonosságok → 0, negatív egész, racionális kitevő (permanencia elv) → $n$-edik gyök, azonosságok → hatványfüggvények ($x^2, x^3, x^{-1}$), $\sqrt x$ jellemzése.
 --- def Hatvány
@@ -125,6 +146,12 @@ $a^n a^m = \underbrace{a\cdots a}_{n}\cdot\underbrace{a\cdots a}_{m} = \underbra
 --- tetel $\sqrt[n]{a}\cdot\sqrt[n]{b} = \sqrt[n]{ab}$ ($a, b \ge 0$).
 proof:
 A bal oldal nemnegatív, és $n$-edik hatványa $\left(\sqrt[n]a\sqrt[n]b\right)^n = \left(\sqrt[n]a\right)^n\left(\sqrt[n]b\right)^n = ab$ (szorzat hatványozása). Mivel $\sqrt[n]{ab}$ az egyetlen nemnegatív szám, amelynek $n$-edik hatványa $ab$, a két oldal egyenlő.
+--- tetel $(a^n)^m = a^{nm}$ és $(ab)^n = a^nb^n$ ($n, m \in \mathbb Z^+$).
+proof:
+$(a^n)^m$ $m$ darab $a^n$ szorzata, mindegyikben $n$ darab $a$ tényező van, összesen $nm$ darab: $a^{nm}$. $(ab)^n = (ab)(ab)\cdots(ab)$; a szorzás kommutativitása és asszociativitása miatt átrendezhető $(a\cdots a)(b\cdots b) = a^nb^n$ alakra.
+--- tetel $\sqrt{\dfrac{a}{b}} = \dfrac{\sqrt a}{\sqrt b}$ ($a \ge 0$, $b > 0$).
+proof:
+A jobb oldal nemnegatív, és négyzete $\dfrac{(\sqrt a)^2}{(\sqrt b)^2} = \dfrac ab$. A négyzetgyök definíciója szerint $\sqrt{a/b}$ az egyetlen nemnegatív szám, amelynek négyzete $\frac ab$, tehát a két oldal egyenlő.
 --- alk
 - Normálalak (csillagászat, atomfizika: $6\cdot10^{23}$).
 - Hasonló testek térfogataránya ($\lambda^3$), terület ($\lambda^2$); képletek átrendezése.
@@ -135,7 +162,7 @@ Q: Hozza egyszerűbb alakra ($a > 0$): $\dfrac{a^{\frac23}\cdot\sqrt{a}}{\sqrt[3
 S: $= a^{\frac23 + \frac12 - (-\frac13)} = a^{\frac46 + \frac36 + \frac26} = a^{\frac32} = a\sqrt a$.
 
 === TETEL 6
-title: A logaritmus. Az exponenciális és a logaritmusfüggvény. Az inverz függvény.
+title: A logaritmus fogalma és azonosságai. Az exponenciális és a logaritmusfüggvény. Az inverz függvény.
 --- vazlat
 Exponenciális függvény jellemzése → logaritmus definíciója → azonosságok bizonyítással → áttérés más alapra → logaritmusfüggvény mint az exponenciális inverze → alkalmazások.
 --- def Logaritmus
@@ -161,7 +188,7 @@ S: Kikötés: $x > 3$. $\lg(x(x-3)) = 1 \Rightarrow x^2 - 3x - 10 = 0$.
 S: $x = 5$ vagy $x = -2$; csak $x = 5$ felel meg.
 
 === TETEL 7
-title: Másodfokú egyenletek és egyenlőtlenségek. Másodfokúra visszavezethető egyenletek. Ekvivalens átalakítások, hamis gyök, gyökvesztés.
+title: Másodfokú egyenletek és egyenlőtlenségek. Másodfokúra visszavezethető egyenletek. Egyenletek ekvivalenciája, gyökvesztés, hamis gyök, ellenőrzés.
 --- vazlat
 Általános alak → megoldóképlet levezetése → diszkrimináns → gyöktényezős alak, Viète-formulák → másodfokú egyenlőtlenség → visszavezethető egyenletek (magasabb fokú, gyökös, exponenciális) → ekvivalencia.
 --- def Másodfokú egyenlet
@@ -174,6 +201,9 @@ Teljes négyzetté alakítás: $a\left(x^2 + \frac ba x\right) + c = 0 \Rightarr
 --- tetel Viète-formulák: $x_1 + x_2 = -\frac ba$, $x_1x_2 = \frac ca$.
 proof:
 A megoldóképletből: $x_1 + x_2 = \dfrac{-b + \sqrt D - b - \sqrt D}{2a} = -\dfrac ba$; $\ x_1x_2 = \dfrac{(-b)^2 - D}{4a^2} = \dfrac{b^2 - b^2 + 4ac}{4a^2} = \dfrac ca$.
+--- tetel Gyöktényezős alak: ha az $ax^2 + bx + c = 0$ egyenlet gyökei $x_1, x_2$, akkor $ax^2 + bx + c = a(x - x_1)(x - x_2)$.
+proof:
+A Viète-formulák szerint $b = -a(x_1 + x_2)$ és $c = ax_1x_2$. Így $ax^2 + bx + c = a\big(x^2 - (x_1 + x_2)x + x_1x_2\big) = a(x - x_1)(x - x_2)$.
 --- alk
 - Hajítás pályája, téglalap területe adott kerület mellett, szöveges feladatok; másodfokú függvény szélsőértéke.
 --- tort
@@ -184,19 +214,26 @@ S: $t = x^2 \ge 0$: $t^2 - 5t + 4 = 0 \Rightarrow t = 1$ vagy $t = 4$.
 S: $x = \pm 1$, $x = \pm 2$.
 
 === TETEL 8
-title: Leíró statisztika. Adatok ábrázolása, diagramok. Nevezetes középértékek, a szóródás mérőszámai.
+title: A leíró statisztika jellemzői, diagramok. Nevezetes középértékek.
 --- vazlat
 Adat, minta, gyakoriság, relatív gyakoriság → ábrázolás (oszlop-, kör-, doboz-diagram, hisztogram) → átlag, medián, módusz → terjedelem, szórás, kvartilisek → középértékek közötti egyenlőtlenség.
 --- def Szórás
 $n$ adat ($x_1, \dots, x_n$, átlag $\bar x$) szórása: $\sigma = \sqrt{\dfrac{(x_1 - \bar x)^2 + \dots + (x_n - \bar x)^2}{n}}$.
 --- def Medián
 A nagyság szerint rendezett adatsor középső eleme (páros számú adatnál a két középső átlaga).
+--- def Kvartilisek, doboz-ábra
+A rendezett adatsor alsó felének mediánja az alsó kvartilis ($Q_1$), a felső felének mediánja a felső kvartilis ($Q_3$). A doboz-ábra öt értéket mutat: minimum, $Q_1$, medián, $Q_3$, maximum; az interkvartilis terjedelem $Q_3 - Q_1$.
+--- def Átlagos abszolút eltérés
+Az adatok átlagtól (vagy mediántól) vett eltérései abszolútértékének átlaga: $\dfrac{|x_1 - \bar x| + \dots + |x_n - \bar x|}{n}$.
 --- tetel Két nemnegatív szám számtani közepe nem kisebb a mértani közepüknél: $\dfrac{a+b}{2} \ge \sqrt{ab}$; egyenlőség $\iff a = b$.
 proof:
 $\left(\sqrt a - \sqrt b\right)^2 \ge 0 \Rightarrow a - 2\sqrt{ab} + b \ge 0 \Rightarrow \frac{a+b}{2} \ge \sqrt{ab}$. Egyenlőség pontosan akkor, ha $\sqrt a = \sqrt b$, azaz $a = b$. (Geometriai bizonyítás: Thalész-körben a magasság $\sqrt{ab}$, a sugár $\frac{a+b}{2}$.)
 --- tetel A $f(x) = \sum_{i=1}^{n}(x_i - x)^2$ kifejezés az átlagnál, $x = \bar x$-nál minimális.
 proof:
 $f(x) = nx^2 - 2x\sum x_i + \sum x_i^2$ másodfokú, pozitív főegyütthatójú függvény; minimumhelye $x = \dfrac{2\sum x_i}{2n} = \bar x$.
+--- tetel Pozitív számokra a harmonikus, mértani, számtani és négyzetes közép között fennáll: $H \le G \le A \le Q$, egyenlőség pontosan akkor, ha minden szám egyenlő.
+proof:
+Két számra: $G \le A$ a $(\sqrt a - \sqrt b)^2 \ge 0$ átrendezése. $A \le Q$: $\left(\frac{a+b}{2}\right)^2 \le \frac{a^2+b^2}{2} \iff 0 \le (a-b)^2$. $H \le G$: alkalmazzuk a $G \le A$ egyenlőtlenséget $\frac1a$-ra és $\frac1b$-re, majd vegyük a reciprokokat. Mindegyik lépésben egyenlőség $\iff a = b$. ($n$ számra a tételt kimondjuk, bizonyítása nem kötelező.)
 --- alk
 - Közvélemény-kutatás, osztályzatok, sportstatisztika; a medián kevésbé érzékeny a kiugró adatokra (pl. jövedelmek).
 --- tort
@@ -207,7 +244,7 @@ S: Átlag: $3\bar x + 2$.
 S: Szórás: $3\sigma$ (az eltolás nem változtat rajta).
 
 === TETEL 9
-title: Függvénytani alapfogalmak, függvénytulajdonságok, határérték, folytonosság. A számtani sorozat.
+title: Függvénytani alapismeretek, függvények tulajdonságai, határérték, folytonosság. Számsorozatok. A számtani sorozat, az első n tag összege.
 --- vazlat
 Függvény, értelmezési tartomány, értékkészlet → monotonitás, szélsőérték, paritás, periodicitás, korlátosság → sorozat mint függvény → számtani sorozat, $a_n$ és $S_n$ képlete → határérték, folytonosság.
 --- def Függvény
@@ -222,6 +259,9 @@ Teljes indukcióval: $n = 1$-re $a_1 = a_1$. Ha $a_k = a_1 + (k-1)d$, akkor $a_{
 --- tetel Az első $n$ tag összege: $S_n = \dfrac{(a_1 + a_n)n}{2}$.
 proof:
 Írjuk fel az összeget kétszer, egyszer növekvő, egyszer csökkenő sorrendben: $S_n = a_1 + a_2 + \dots + a_n$ és $S_n = a_n + a_{n-1} + \dots + a_1$. Az egymás alatti tagok összege mindig $a_1 + a_n$ (mert $a_{1+i} + a_{n-i} = a_1 + id + a_n - id$). Összeadva $2S_n = n(a_1 + a_n)$. (Gauss ötlete.)
+--- tetel Konvergens sorozat korlátos; monoton és korlátos sorozat konvergens; rendőrelv: ha $a_n \le b_n \le c_n$ és $a_n, c_n \to A$, akkor $b_n \to A$.
+proof:
+Az első állítás: legyen $\varepsilon = 1$. Van olyan $N$, hogy $n > N$ esetén $A - 1 < a_n < A + 1$. Az első $N$ tag véges sok szám, így a legkisebb és a legnagyobb közülük, valamint $A \pm 1$ együtt korlátot ad az összes tagra. (A másik két állítást elég kimondani.)
 --- alk
 - Lineáris folyamatok (egyenletes növekedés, törlesztés), színházi széksorok, fizikai: egyenletesen gyorsuló mozgás megtett útjai.
 --- tort
